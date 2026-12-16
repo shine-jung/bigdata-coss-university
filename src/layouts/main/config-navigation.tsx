@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { paths } from 'src/routes/paths';
 
 import { useTranslate } from 'src/locales';
+import { SHOW_MD_COMPLETION_MENU } from 'src/constants/application-period';
 
 import Iconify from 'src/components/iconify';
 
@@ -120,21 +121,26 @@ export function useNavData(isAdmin: boolean) {
                 },
               ],
             },
-            {
-              subheader: t('nav.MDCompletion'),
-              items: [
-                {
-                  title: t('nav.MDCompletionApplication'),
-                  path: paths.main.MDCompletionApplication,
-                  icon: ICONS.write,
-                },
-                {
-                  title: t('nav.MDCompletionApplicationHistory'),
-                  path: paths.main.MDCompletionApplicationHistory,
-                  icon: ICONS.degree,
-                },
-              ],
-            },
+            // MD 이수 메뉴: src/constants/application-period.ts 의 SHOW_MD_COMPLETION_MENU 로 표시 여부 제어
+            ...(SHOW_MD_COMPLETION_MENU
+              ? [
+                  {
+                    subheader: t('nav.MDCompletion'),
+                    items: [
+                      {
+                        title: t('nav.MDCompletionApplication'),
+                        path: paths.main.MDCompletionApplication,
+                        icon: ICONS.write,
+                      },
+                      {
+                        title: t('nav.MDCompletionApplicationHistory'),
+                        path: paths.main.MDCompletionApplicationHistory,
+                        icon: ICONS.degree,
+                      },
+                    ],
+                  },
+                ]
+              : []),
             {
               subheader: t('nav.studentRecordManagement'),
               items: [
